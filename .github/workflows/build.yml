@@ -1,5 +1,5 @@
 
-name: Build NMK LIVE STUDIO V5.2 ANALYTICS
+name: Build NMK LIVE STUDIO V5.4 MEMBERSHIP
 
 on:
   push:
@@ -15,14 +15,8 @@ jobs:
 
       - name: Extract source
         run: |
-          shopt -s nullglob
-          files=(NOMOK1D-LIVE-v52-source.zip)
-          if [ "${#files[@]}" -ne 1 ]; then
-            echo "Expected exactly one V5.2 source archive"
-            exit 1
-          fi
-          unzip -t "${files[0]}"
-          unzip -o "${files[0]}"
+          unzip -t NOMOK1D-LIVE-v54-source.zip
+          unzip -o NOMOK1D-LIVE-v54-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -43,6 +37,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V5.2
+          name: NMK-LIVE-STUDIO-V5.4
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
