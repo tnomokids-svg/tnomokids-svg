@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract V0.3 project
-        run: unzip -o NOMOK1D-LIVE-v03-source.zip
+      - name: Extract V0.4 project
+        run: unzip -o NOMOK1D-LIVE-v04-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -28,11 +28,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build V0.3 APK
+      - name: NOMOK1D-LIVE-V0.4-PRO
         working-directory: nomok1d-live
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NOMOK1D-LIVE-V0.3-CONNECT
+          name: NOMOK1D-LIVE-V0.4-PRO
           path: nomok1d-live/app/build/outputs/apk/debug/app-debug.apk
