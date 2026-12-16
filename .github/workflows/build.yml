@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V1.0 RELEASE
+name: Build NMK LIVE STUDIO V1.1 PRO
 
 on:
   push:
@@ -15,8 +15,8 @@ jobs:
       - name: Check archive
         run: |
           ls -lah
-          test -f NOMOK1D-LIVE-v10-source.zip
-          unzip -o NOMOK1D-LIVE-v10-source.zip
+          unzip -t NOMOK1D-LIVE-v11-source.zip
+          unzip -o NOMOK1D-LIVE-v11-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -34,6 +34,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V1.0-RELEASE
+          name: NMK-LIVE-STUDIO-V1.1-PRO
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
