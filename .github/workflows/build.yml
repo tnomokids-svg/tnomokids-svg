@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V3.0 EVOLUTION
+name: Build NMK LIVE STUDIO V3.1 SIGNATURE
 
 on:
   push:
@@ -15,9 +15,9 @@ jobs:
       - name: Check archive
         run: |
           shopt -s nullglob
-          files=(NOMOK1D-LIVE-v30-source*.zip)
+          files=(NOMOK1D-LIVE-v31-source*.zip)
           if [ "${#files[@]}" -ne 1 ]; then
-            echo "Expected exactly one V3.0 archive"
+            echo "Expected exactly one V3.1 archive"
             exit 1
           fi
           unzip -t "${files[0]}"
@@ -42,6 +42,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V3.0
+          name: NMK-LIVE-STUDIO-V3.1
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
