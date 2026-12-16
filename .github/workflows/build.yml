@@ -1,4 +1,4 @@
-name: Build NOMOK1D LIVE Beta
+name: Build NOMOK1D LIVE V0.3
 
 on:
   workflow_dispatch:
@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Beta project
-        run: unzip -o NOMOK1D-LIVE-beta-source.zip
+      - name: Extract V0.3 project
+        run: unzip -o NOMOK1D-LIVE-v03-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -28,11 +28,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Beta APK
+      - name: Build V0.3 APK
         working-directory: nomok1d-live
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NOMOK1D-LIVE-V0.2-BETA
+          name: NOMOK1D-LIVE-V0.3-CONNECT
           path: nomok1d-live/app/build/outputs/apk/debug/app-debug.apk
