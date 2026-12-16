@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V3.0 NEXUS ULTRA
+name: Build NMK LIVE STUDIO V5.1
 
 on:
   push:
@@ -12,12 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract source
+      - name: Extract V5.1 source
         run: |
           shopt -s nullglob
-          files=(NOMOK1D-LIVE-ultra-v30-source*.zip)
+          files=(NOMOK1D-LIVE-v51-source*.zip)
           if [ "${#files[@]}" -ne 1 ]; then
-            echo "Expected exactly one V3.0 source archive"
+            echo "Expected exactly one V5.1 source archive"
             exit 1
           fi
           unzip -t "${files[0]}"
@@ -42,21 +42,22 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V3.0
+          name: NMK-LIVE-STUDIO-V5.1
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
       - name: TikTok Android APK Info
         shell: bash
         run: |
-          APK=$(find nomok1d-live/app/build/outputs/apk -name '*.apk' -print -quit)
+          APK=$(find nomok1d-live/app/build/outputs/apk/debug -name "*.apk" -print -quit)
           if [ -z "$APK" ]; then
             echo "APK not found"
             exit 1
           fi
 
-          TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
 
-          echo "===== NMK LIVE STUDIO ====="
+          echo "===== NMK LIVE STUDIO V5.1 ====="
           "$TOOLS/aapt" dump badging "$APK" | grep "^package:"
           echo "===== SIGNATURES ====="
           "$TOOLS/apksigner" verify --print-certs "$APK"
