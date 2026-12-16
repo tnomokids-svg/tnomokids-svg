@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o NOMOK1D-LIVE-v09-source.zip
+      - run: unzip -o NOMOK1D-LIVE-v09-source-updated.zip
 
       - uses: actions/setup-java@v4
         with:
