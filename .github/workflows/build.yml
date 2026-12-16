@@ -45,3 +45,19 @@ jobs:
           name: NMK-LIVE-STUDIO-V3.0
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: TikTok Android APK Info
+        shell: bash
+        run: |
+          APK=$(find nomok1d-live/app/build/outputs/apk -name '*.apk' -print -quit)
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
+
+          TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+
+          echo "===== NMK LIVE STUDIO ====="
+          "$TOOLS/aapt" dump badging "$APK" | grep "^package:"
+          echo "===== SIGNATURES ====="
+          "$TOOLS/apksigner" verify --print-certs "$APK"
+          echo "===== COMPLETE ====="
