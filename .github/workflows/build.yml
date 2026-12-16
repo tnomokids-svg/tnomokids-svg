@@ -1,4 +1,4 @@
-name: Build NOMOK1D LIVE V0.6 PREMIUM
+name: Build NOMOK1D LIVE V0.7 OVERLAY
 
 on:
   push:
@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract V0.6 project
-        run: unzip -o NOMOK1D-LIVE-v06-source.zip
+      - name: Extract V0.7 project
+        run: unzip -o NOMOK1D-LIVE-v07-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -28,12 +28,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build V0.6 APK
+      - name: Build V0.7 APK
         working-directory: nomok1d-live
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NOMOK1D-LIVE-V0.6-PREMIUM
+          name: NOMOK1D-LIVE-V0.7-OVERLAY
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
