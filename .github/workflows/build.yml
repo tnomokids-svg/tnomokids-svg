@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V4.0 BLACK DIAMOND
+name: Build NMK LIVE STUDIO V4.1 REBORN
 
 on:
   push:
@@ -15,9 +15,9 @@ jobs:
       - name: Extract source
         run: |
           shopt -s nullglob
-          files=(NOMOK1D-LIVE-v40-source*.zip)
+          files=(NOMOK1D-LIVE-v41-source*.zip)
           if [ "${#files[@]}" -ne 1 ]; then
-            echo "Expected exactly one V4.0 source archive"
+            echo "Expected exactly one V4.1 archive"
             exit 1
           fi
           unzip -t "${files[0]}"
@@ -42,6 +42,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V4.0
+          name: NMK-LIVE-STUDIO-V4.1
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
