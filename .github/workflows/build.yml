@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V1.8 BLACK DIAMOND
+name: Build NMK LIVE STUDIO V1.9 ULTIMATE STUDIO
 
 on:
   push:
@@ -15,8 +15,8 @@ jobs:
       - name: Check archive
         run: |
           ls -lah
-          unzip -t NOMOK1D-LIVE-v18-source.zip
-          unzip -o NOMOK1D-LIVE-v18-source.zip
+          unzip -t NOMOK1D-LIVE-v19-source.zip
+          unzip -o NOMOK1D-LIVE-v19-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -34,6 +34,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V1.8-BLACK-DIAMOND
+          name: NMK-LIVE-STUDIO-V1.9-ULTIMATE
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
