@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V1.6 PLATINUM
+name: Build NMK LIVE STUDIO V1.7 DIAMOND
 
 on:
   push:
@@ -15,8 +15,8 @@ jobs:
       - name: Check archive
         run: |
           ls -lah
-          unzip -t NOMOK1D-LIVE-v16-source.zip
-          unzip -o NOMOK1D-LIVE-v16-source.zip
+          unzip -t NOMOK1D-LIVE-v17-source.zip
+          unzip -o NOMOK1D-LIVE-v17-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -34,6 +34,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V1.6-PLATINUM
+          name: NMK-LIVE-STUDIO-V1.7-DIAMOND
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
