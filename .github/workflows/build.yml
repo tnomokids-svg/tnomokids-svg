@@ -12,7 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o NOMOK1D-LIVE-v10-source.zip
+      - name: Check archive
+        run: |
+          ls -lah
+          test -f NOMOK1D-LIVE-v10-source.zip
+          unzip -o NOMOK1D-LIVE-v10-source.zip
 
       - uses: actions/setup-java@v4
         with:
