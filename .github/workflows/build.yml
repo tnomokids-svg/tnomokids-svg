@@ -1,9 +1,9 @@
-name: Build NOMOK1D LIVE V0.3
+name: Build NOMOK1D LIVE V0.5 ULTRA
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract V0.4 project
-        run: unzip -o NOMOK1D-LIVE-v04-source.zip
+      - name: Extract V0.5 project
+        run: unzip -o NOMOK1D-LIVE-v05-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -28,11 +28,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: NOMOK1D-LIVE-V0.4-PRO
+      - name: Build V0.5 APK
         working-directory: nomok1d-live
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NOMOK1D-LIVE-V0.4-PRO
-          path: nomok1d-live/app/build/outputs/apk/debug/app-debug.apk
+          name: NOMOK1D-LIVE-V0.5-ULTRA
+          path: nomok1d-live/app/build/outputs/apk/debug/*.apk
