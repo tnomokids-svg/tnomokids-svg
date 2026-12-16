@@ -1,5 +1,5 @@
 
-name: Build NMK LIVE STUDIO V5.4 MEMBERSHIP
+name: Build NMK LIVE STUDIO V6.0 GENESIS
 
 on:
   push:
@@ -15,8 +15,8 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -t NOMOK1D-LIVE-v54-source.zip
-          unzip -o NOMOK1D-LIVE-v54-source.zip
+          unzip -t NOMOK1D-LIVE-v60-source.zip
+          unzip -o NOMOK1D-LIVE-v60-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -33,10 +33,10 @@ jobs:
 
       - name: Build APK
         working-directory: nomok1d-live
-        run: gradle assembleDebug --stacktrace
+        run: gradle clean assembleDebug --no-build-cache --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V5.4
+          name: NMK-LIVE-STUDIO-V6.0
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
