@@ -1,4 +1,4 @@
-name: Build NOMOK1D LIVE V0.9 ULTRA LIVE
+name: Build NMK LIVE STUDIO V1.0 RELEASE
 
 on:
   push:
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o NOMOK1D-LIVE-v09-source-updated.zip
+      - run: unzip -o NOMOK1D-LIVE-v10-source.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -30,6 +30,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NOMOK1D-LIVE-V0.9-ULTRA-LIVE
+          name: NMK-LIVE-STUDIO-V1.0-RELEASE
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
