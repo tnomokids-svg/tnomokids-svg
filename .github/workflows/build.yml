@@ -1,4 +1,4 @@
-name: Build NMK LIVE STUDIO V7.0 PHANTOM
+name: Build NMK LIVE STUDIO V7.1 PHANTOM
 
 on:
   push:
@@ -14,21 +14,21 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -t NOMOK1D-LIVE-v70-source.zip
-          unzip -o NOMOK1D-LIVE-v70-source.zip
+          unzip -t NOMOK1D-LIVE-v71-source.zip
+          unzip -o NOMOK1D-LIVE-v71-source.zip
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Android SDK
-        run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+        uses: android-actions/setup-android@v3
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
@@ -36,9 +36,8 @@ jobs:
         working-directory: nomok1d-live
         run: gradle clean assembleDebug --no-build-cache --stacktrace
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: NMK-LIVE-STUDIO-V7.0
+          name: NMK-LIVE-STUDIO-V7.1
           path: nomok1d-live/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
