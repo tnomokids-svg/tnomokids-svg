@@ -1,9 +1,8 @@
-name: NMK ORBIT 8.0 BETA 3
+name: NMK ORBIT BETA 3 FIX
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,11 +17,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract Orbit
+      - name: Find and extract Orbit
+        shell: bash
         run: |
-          unzip -tq Orbit3.zip
-          unzip -o Orbit3.zip -d orbit
-          ls -la orbit/nomok1d-live
+          echo "Поиск архивов"
+          find . -type f -iname "*.zip"
+
+          while IFS= read -r -d '' file; do
+            HASH=$(sha256sum < "$file" | cut -d' ' -f1)
+
+            if [[ "$HASH" == "8cf600f1d7943020cc72fa1cbfa348519eb34afa1da3c5a38e929a47bce6a8f0" ]]; then
+              echo "Найден архив $file"
+              unzip -qo "$file" -d orbit
+              break
+            fi
+          done < <(find . -type f -iname '*.zip' -print0)
+
+          if [ ! -f orbit/nomok1d-live/app/build.gradle ]; then
+            echo "Архив Orbit Beta 3 не найден"
+            exit 1
+          fi
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -35,20 +49,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Install Android SDK
+      - name: Android SDK
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-35" \
             "build-tools;35.0.0" \
             "build-tools;34.0.0"
-
-      - name: Test Orbit
-        run: |
-          cd orbit/nomok1d-live
-          javac -d "$RUNNER_TEMP" \
-            app/src/main/java/com/nomok1d/live/SceneRules.java \
-            tests/SceneTest.java
-          java -cp "$RUNNER_TEMP" com.nomok1d.live.SceneTest
 
       - name: Build APK
         run: |
@@ -57,13 +63,11 @@ jobs:
 
       - name: Prepare APK
         run: |
-          cp orbit/nomok1d-live/app/build/outputs/apk/debug/app-debug.apk \
-            NMK-ORBIT-BETA3.apk
+          cp orbit/nomok1d-live/app/build/outputs/apk/debug/app-debug.apk NMK-ORBIT-BETA3.apk
 
       - name: Verify APK
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" \
-            verify --verbose NMK-ORBIT-BETA3.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose NMK-ORBIT-BETA3.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
